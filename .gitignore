@@ -1,0 +1,12 @@
+# Maven
+target/
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nbbuild/
+
+# Outros
+*.class
+*.log
