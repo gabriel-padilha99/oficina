@@ -4,6 +4,8 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author gregory
@@ -34,10 +36,10 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuArquivoSair = new javax.swing.JMenuItem();
         menuGerenciar = new javax.swing.JMenu();
         menuGerenciarCliente = new javax.swing.JMenuItem();
-        menuGerenciarGenero = new javax.swing.JMenuItem();
+        menuGerenciarVeiculo = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Locadora em Classe");
+        setTitle("Oficina\n");
 
         javax.swing.GroupLayout painelPrincipalLayout = new javax.swing.GroupLayout(painelPrincipal);
         painelPrincipal.setLayout(painelPrincipalLayout);
@@ -53,6 +55,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuArquivo.setText("Arquivo");
 
         menuArquivoSair.setText("Sair");
+        menuArquivoSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuArquivoSairActionPerformed(evt);
+            }
+        });
         menuArquivo.add(menuArquivoSair);
 
         jMenuBar1.add(menuArquivo);
@@ -67,8 +74,13 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         menuGerenciar.add(menuGerenciarCliente);
 
-        menuGerenciarGenero.setText("Gênero");
-        menuGerenciar.add(menuGerenciarGenero);
+        menuGerenciarVeiculo.setText("Veículo");
+        menuGerenciarVeiculo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuGerenciarVeiculoActionPerformed(evt);
+            }
+        });
+        menuGerenciar.add(menuGerenciarVeiculo);
 
         jMenuBar1.add(menuGerenciar);
 
@@ -94,6 +106,18 @@ public class TelaPrincipal extends javax.swing.JFrame {
         tela.setVisible(true);
         painelPrincipal.add(tela);
     }//GEN-LAST:event_menuGerenciarClienteActionPerformed
+
+    private void menuGerenciarVeiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciarVeiculoActionPerformed
+        // TODO add your handling code here:
+        TelaVeiculo telav = new TelaVeiculo();
+        telav.setVisible(true);
+        painelPrincipal.add(telav);
+    }//GEN-LAST:event_menuGerenciarVeiculoActionPerformed
+
+    private void menuArquivoSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuArquivoSairActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_menuArquivoSairActionPerformed
 
     /**
      * @param args the command line arguments
@@ -126,7 +150,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menuArquivoSair;
     private javax.swing.JMenu menuGerenciar;
     private javax.swing.JMenuItem menuGerenciarCliente;
-    private javax.swing.JMenuItem menuGerenciarGenero;
+    private javax.swing.JMenuItem menuGerenciarVeiculo;
     private javax.swing.JDesktopPane painelPrincipal;
     // End of variables declaration//GEN-END:variables
 }
