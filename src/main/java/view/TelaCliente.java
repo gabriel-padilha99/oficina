@@ -223,7 +223,7 @@ public class TelaCliente extends javax.swing.JInternalFrame {
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         // Instanciar um objeto de Cliente (model.bean)
-        Cliente meuCliente = new Cliente();
+        meuCliente = new Cliente();
         
         // Definir os valores dos atributos a partir do formulário
         meuCliente.setNome(txtNome.getText());

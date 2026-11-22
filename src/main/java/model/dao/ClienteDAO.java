@@ -141,7 +141,7 @@ public class ClienteDAO {
         PreparedStatement stmt = null;
         
         try {
-            String query = "DELETE FROM clientes WHERE id_cliente = ?";
+            String query = "DELETE FROM cliente WHERE id_cliente = ?";
             stmt = con.prepareStatement(query);
             stmt.setInt(1, c.getId());
             
