@@ -31,10 +31,10 @@ public class ServicoDAO {
 
             stmt.executeUpdate();
 
-            JOptionPane.showMessageDialog(null, "Serviço cadastrar com sucesso!");
+            JOptionPane.showMessageDialog(null, "Serviço cadastrado com sucesso!");
 
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Falha ao cadastrar erviço. Erro: " + ex.getMessage());
+            JOptionPane.showMessageDialog(null, "Falha ao cadastrar srviço. Erro: " + ex.getMessage());
         } finally {
             Conexao.fecharConexao(con, stmt);
         }
@@ -109,7 +109,7 @@ public class ServicoDAO {
         
         try{
             String query = "UPDATE servico "
-                    + "SET descricao = ? valor = ?"
+                    + "SET descricao = ?, valor = ? "
                     + "WHERE id_servico = ? ";
             stmt = con.prepareStatement(query);
             stmt.setString(1, s.getDescricao());

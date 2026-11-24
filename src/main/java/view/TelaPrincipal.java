@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
  * @author gregory
  */
 public class TelaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
 
     /**
@@ -37,6 +37,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuGerenciar = new javax.swing.JMenu();
         menuGerenciarCliente = new javax.swing.JMenuItem();
         menuGerenciarVeiculo = new javax.swing.JMenuItem();
+        menuGerenciarServico = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Oficina\n");
@@ -82,6 +83,14 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         menuGerenciar.add(menuGerenciarVeiculo);
 
+        menuGerenciarServico.setText("Serviços");
+        menuGerenciarServico.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuGerenciarServicoActionPerformed(evt);
+            }
+        });
+        menuGerenciar.add(menuGerenciarServico);
+
         jMenuBar1.add(menuGerenciar);
 
         setJMenuBar(jMenuBar1);
@@ -119,6 +128,13 @@ public class TelaPrincipal extends javax.swing.JFrame {
         System.exit(0);
     }//GEN-LAST:event_menuArquivoSairActionPerformed
 
+    private void menuGerenciarServicoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciarServicoActionPerformed
+        // TODO add your handling code here:
+        TelaServico tela = new TelaServico();
+        tela.setVisible(true);
+        painelPrincipal.add(tela);
+    }//GEN-LAST:event_menuGerenciarServicoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -150,6 +166,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menuArquivoSair;
     private javax.swing.JMenu menuGerenciar;
     private javax.swing.JMenuItem menuGerenciarCliente;
+    private javax.swing.JMenuItem menuGerenciarServico;
     private javax.swing.JMenuItem menuGerenciarVeiculo;
     private javax.swing.JDesktopPane painelPrincipal;
     // End of variables declaration//GEN-END:variables
