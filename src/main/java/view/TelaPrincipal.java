@@ -38,6 +38,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         menuGerenciarCliente = new javax.swing.JMenuItem();
         menuGerenciarVeiculo = new javax.swing.JMenuItem();
         menuGerenciarServico = new javax.swing.JMenuItem();
+        menuGerenciarOrdemServico = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Oficina\n");
@@ -91,6 +92,14 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         menuGerenciar.add(menuGerenciarServico);
 
+        menuGerenciarOrdemServico.setText("Ordem de Serviço");
+        menuGerenciarOrdemServico.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                menuGerenciarOrdemServicoActionPerformed(evt);
+            }
+        });
+        menuGerenciar.add(menuGerenciarOrdemServico);
+
         jMenuBar1.add(menuGerenciar);
 
         setJMenuBar(jMenuBar1);
@@ -135,6 +144,13 @@ public class TelaPrincipal extends javax.swing.JFrame {
         painelPrincipal.add(tela);
     }//GEN-LAST:event_menuGerenciarServicoActionPerformed
 
+    private void menuGerenciarOrdemServicoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuGerenciarOrdemServicoActionPerformed
+        // TODO add your handling code here:
+        TelaOrdemServico tela = new TelaOrdemServico();
+        tela.setVisible(true);
+        painelPrincipal.add(tela);
+    }//GEN-LAST:event_menuGerenciarOrdemServicoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -166,6 +182,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menuArquivoSair;
     private javax.swing.JMenu menuGerenciar;
     private javax.swing.JMenuItem menuGerenciarCliente;
+    private javax.swing.JMenuItem menuGerenciarOrdemServico;
     private javax.swing.JMenuItem menuGerenciarServico;
     private javax.swing.JMenuItem menuGerenciarVeiculo;
     private javax.swing.JDesktopPane painelPrincipal;
