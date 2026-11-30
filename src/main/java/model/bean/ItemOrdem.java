@@ -18,7 +18,7 @@ public class ItemOrdem {
     
     public ItemOrdem(Servico servico, double valorCobrado) {
         this.servico = servico;
-        this.valorCobrado = this.valorCobrado;
+        this.valorCobrado = valorCobrado;
     }
     
     public Servico getServico() {

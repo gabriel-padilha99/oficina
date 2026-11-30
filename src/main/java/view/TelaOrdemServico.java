@@ -12,8 +12,10 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.bean.ItemOrdem;
 import model.bean.OrdemServico;
+import model.bean.Cliente;
 import model.bean.Servico;
 import model.bean.Veiculo;
+import model.dao.ClienteDAO;
 import model.dao.OrdemServicoDAO;
 import model.dao.ServicoDAO;
 import model.dao.VeiculoDAO;
@@ -74,7 +76,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             cmbServico.addItem(s);
         }
     }
-
+    
     private String formatarData(LocalDate data) {
         return data == null ? "" : data.format(FMT);
     }
@@ -107,9 +109,11 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
     public void preencherTabela() {
         DefaultTableModel dtm = (DefaultTableModel) tblCadastrados.getModel();
         dtm.setRowCount(0);
+        
 
         for (OrdemServico o : new OrdemServicoDAO().read()) {
             dtm.addRow(new Object[]{
+                
                 o.getId(),
                 o.getVeiculo() != null ? o.getVeiculo().getPlaca() : "",
                 formatarData(o.getDataAbertura()),
@@ -343,21 +347,18 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtDataFechamento))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(btnAdicionar)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btnRemover))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(btnLimpar)
-                                        .addGap(12, 12, 12)
-                                        .addComponent(btnSalvar)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnEditar)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btnExcluir)))))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnAdicionar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnRemover))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnLimpar)
+                                .addGap(12, 12, 12)
+                                .addComponent(btnSalvar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnEditar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnExcluir)))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -604,7 +605,6 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             btnExcluir.setEnabled(true);
         }
     }//GEN-LAST:event_tblCadastradosMouseClicked
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionar;
