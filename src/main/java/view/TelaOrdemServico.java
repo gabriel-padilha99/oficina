@@ -28,9 +28,29 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
-    /**
-     * Creates new form TelaFilme
-     */
+    private boolean alteracoesPendentes = false;
+    
+    // perguta antes de descartar o que não foi salvo. Retorna true se pode continuar
+    private boolean confirmarDescarte(){
+        if (!alteracoesPendentes) {
+            return true;
+        }
+        int opcao = JOptionPane.showConfirmDialog(this, "Há serviços adicionados ou removidos não salvos. \nDeseja descartar essas alterações?",
+                "Alterções não salvas", JOptionPane.YES_NO_OPTION);
+        return opcao == JOptionPane.YES_OPTION;
+    }
+    
+    //Devolve a seleção da tabela para a ordem para que está aberta na tela
+    private void voltarSelecaoParaOrdemAtual() {
+        tblCadastrados.clearSelection();
+        for (int i = 0; i < tblCadastrados.getRowCount(); i++) {
+            if (Integer.parseInt(tblCadastrados.getValueAt(i, 0).toString()) == ordemAtual.getId()) {
+               tblCadastrados.setRowSelectionInterval(i, i);
+               return;
+            }
+        }
+    }
+    
     public TelaOrdemServico() {
         initComponents();
 
@@ -61,6 +81,8 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
     public void limpar() {
         ordemAtual = new OrdemServico();
+        
+        alteracoesPendentes = false;
 
         txtDataAbertura.setText(LocalDate.now().format(FMT));
         txtDataFechamento.setText("");
@@ -98,7 +120,6 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
         }
     }
 
-    //Método para preencher o combobox de Cliente
     private void preencherItens() {
         DefaultTableModel dtm = (DefaultTableModel) tblTotal.getModel();
         dtm.setRowCount(0);
@@ -146,7 +167,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 return false;
             }
             if (fechamento.isBefore(abertura)) {
-                JOptionPane.showMessageDialog(this, "O fechamento não pode set anterior à abertura.");
+                JOptionPane.showMessageDialog(this, "O fechamento não pode ser anterior à abertura.");
                 return false;
             }
         }
@@ -447,7 +468,9 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
+        if (confirmarDescarte()) {
         limpar();
+        }
     }//GEN-LAST:event_btnLimparActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
@@ -504,8 +527,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
     private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
         // TODO add your handling code here:
-        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(
-        new String[] { "aberta", "em_andamento", "concluida", "cancelada" }));
+        
     }//GEN-LAST:event_cmbStatusActionPerformed
 
     private void btnLimparMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnLimparMouseClicked
@@ -525,20 +547,13 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
     for (ItemOrdem i : ordemAtual.getItens()) {
         if(i.getServico().getId() == s.getId()){
-            JOptionPane.showMessageDialog(this, "Este serviço já foi adicionada à ordem.");
+            JOptionPane.showMessageDialog(this, "Este serviço já foi adicionado à ordem.");
             return;
         }
     }
-
-    for (ItemOrdem i : ordemAtual.getItens()) {
-        if (i.getServico().getId() == s.getId()) {
-            JOptionPane.showMessageDialog(this, "Este serviço ja foi adicionado à ordem.");
-            return;
-        }
-    }
-
 
     ordemAtual.adicionarItem(s);
+    alteracoesPendentes = true;
     preencherItens();
     }//GEN-LAST:event_btnAdicionarActionPerformed
 
@@ -554,6 +569,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
         }
 
         ordemAtual.getItens().remove(linha);
+        alteracoesPendentes = true;
         preencherItens();
     }//GEN-LAST:event_btnRemoverActionPerformed
 
@@ -561,6 +577,10 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
         int linha = tblCadastrados.getSelectedRow();
 
         if (linha != -1) {
+            if (!confirmarDescarte()) {
+                voltarSelecaoParaOrdemAtual();
+                return;
+            }
             int id = Integer.parseInt(tblCadastrados.getValueAt(linha, 0).toString());
 
             OrdemServico lida = new OrdemServicoDAO().read(id);
@@ -568,6 +588,8 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 return;
             }
             ordemAtual = lida;
+            
+            alteracoesPendentes = false;
 
             if(ordemAtual.getVeiculo() != null) {
                 selecionarVeiculo(ordemAtual.getVeiculo().getId());
