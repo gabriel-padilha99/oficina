@@ -115,7 +115,9 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             dtm.addRow(new Object[]{
                 
                 o.getId(),
-                o.getVeiculo() != null ? o.getVeiculo().getPlaca() : "",
+                o.getVeiculo().getCliente(),
+                o.getVeiculo().getModelo(),
+                o.getVeiculo().getPlaca(),
                 formatarData(o.getDataAbertura()),
                 formatarData(o.getDataFechamento()),
                 o.getStatus(),
@@ -399,13 +401,13 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
         tblCadastrados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Placa", "Abertura", "Fechamento", "Status", "Total"
+                "ID", "Cliente", "Veículo", "Placa", "Abertura", "Fechamento", "Status", "Total"
             }
         ));
         tblCadastrados.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -443,8 +445,8 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 503, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 503, Short.MAX_VALUE))
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -462,7 +464,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblTotal)
-                .addContainerGap(8, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         pack();
