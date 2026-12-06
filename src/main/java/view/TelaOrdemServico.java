@@ -12,10 +12,11 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.bean.ItemOrdem;
 import model.bean.OrdemServico;
-import model.bean.Cliente;
+import java.util.regex.Pattern;
+import javax.swing.RowFilter;
+import javax.swing.table.TableRowSorter;
 import model.bean.Servico;
 import model.bean.Veiculo;
-import model.dao.ClienteDAO;
 import model.dao.OrdemServicoDAO;
 import model.dao.ServicoDAO;
 import model.dao.VeiculoDAO;
@@ -27,6 +28,8 @@ import model.dao.VeiculoDAO;
 public class TelaOrdemServico extends javax.swing.JInternalFrame {
 
     private OrdemServico ordemAtual = new OrdemServico();
+    
+    private TableRowSorter<DefaultTableModel> sorter;
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
@@ -55,6 +58,9 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
     
     public TelaOrdemServico() {
         initComponents();
+        
+        sorter = new TableRowSorter<>((DefaultTableModel) tblCadastrados.getModel());
+        tblCadastrados.setRowSorter(sorter);
 
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(
             new String[] { "aberta", "em_andamento", "concluida", "cancelada" }));
@@ -104,6 +110,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
         btnSalvar.setEnabled(true);
         btnEditar.setEnabled(false);
         btnExcluir.setEnabled(false);
+        btnConcluir.setEnabled(false);
     }
 
     public void preencherTabela() {
@@ -212,6 +219,9 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
         cmbStatus = new javax.swing.JComboBox<>();
         btnAdicionar = new javax.swing.JButton();
         btnRemover = new javax.swing.JButton();
+        btnConcluir = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        txtBusca = new javax.swing.JTextField();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblCadastrados = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -323,6 +333,26 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             }
         });
 
+        btnConcluir.setText("Conclúir");
+        btnConcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnConcluirActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setText("Buscar");
+
+        txtBusca.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtBuscaActionPerformed(evt);
+            }
+        });
+        txtBusca.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscaKeyReleased(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -330,37 +360,41 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtDataFechamento))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(24, 24, 24)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel1)
                             .addComponent(jLabel2)
                             .addComponent(jLabel4)
-                            .addComponent(jLabel5))
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel6))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(cmbVeiculo, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbStatus, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtDataAbertura, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(cmbServico, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbServico, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtDataFechamento))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnAdicionar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnRemover))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnLimpar)
-                                .addGap(12, 12, 12)
-                                .addComponent(btnSalvar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnEditar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnExcluir)))))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnLimpar)
+                                    .addComponent(btnAdicionar))
+                                .addGap(31, 31, 31)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnSalvar)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 121, Short.MAX_VALUE)
+                                        .addComponent(btnEditar)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(btnExcluir))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnRemover)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnConcluir))))
+                            .addComponent(txtBusca))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -392,11 +426,16 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                     .addComponent(btnEditar)
                     .addComponent(btnSalvar)
                     .addComponent(btnLimpar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAdicionar)
-                    .addComponent(btnRemover))
-                .addContainerGap(16, Short.MAX_VALUE))
+                    .addComponent(btnRemover)
+                    .addComponent(btnConcluir))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtBusca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
 
         tblCadastrados.setModel(new javax.swing.table.DefaultTableModel(
@@ -445,8 +484,8 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE))
+                    .addComponent(jScrollPane3)
+                    .addComponent(jScrollPane2))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -464,7 +503,7 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblTotal)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -605,11 +644,52 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
             btnSalvar.setEnabled(false);
             btnEditar.setEnabled(true);
             btnExcluir.setEnabled(true);
+            
+            String st = ordemAtual.getStatus();
+            btnConcluir.setEnabled("aberta".equals(st) || "em_andamento".equals(st));
         }
     }//GEN-LAST:event_tblCadastradosMouseClicked
 
+    private void btnConcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConcluirActionPerformed
+        // TODO add your handling code here:
+        int opcao = JOptionPane.showConfirmDialog(this,
+                "Concluir esta ordem de serviço?\nO status passa a 'concluida' e o fechamento será a data de hoje.",
+                "Confirmar", JOptionPane.YES_NO_OPTION);
+        if(opcao != JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        cmbStatus.setSelectedItem("concluida");
+        txtDataFechamento.setText(LocalDate.now().format(FMT));
+        
+        if (!preencherOrdemDaTela()) {
+            return;
+        }
+        
+        new OrdemServicoDAO().update(ordemAtual);
+        
+        limpar();
+        preencherTabela();
+    }//GEN-LAST:event_btnConcluirActionPerformed
+
+    private void txtBuscaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBuscaActionPerformed
+
+    private void txtBuscaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscaKeyReleased
+        // TODO add your handling code here:
+        String texto = txtBusca.getText().trim();
+        if (texto.isEmpty()) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(RowFilter.regexFilter(
+                    "(?i)" + Pattern.quote(texto), 1, 2, 3, 6));
+        }
+    }//GEN-LAST:event_txtBuscaKeyReleased
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionar;
+    private javax.swing.JButton btnConcluir;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnExcluir;
     private javax.swing.JButton btnLimpar;
@@ -623,12 +703,14 @@ public class TelaOrdemServico extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblTotal;
     private javax.swing.JTable tblCadastrados;
     private javax.swing.JTable tblTotal;
+    private javax.swing.JTextField txtBusca;
     private javax.swing.JTextField txtDataAbertura;
     private javax.swing.JTextField txtDataFechamento;
     // End of variables declaration//GEN-END:variables
